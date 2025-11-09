@@ -1,0 +1,123 @@
+### Variables
+@baseUrl = http://localhost:1234
+@userId = 550e8400-e29b-41d4-a716-446655440000
+@eventoId = 1AfZk19Gkengv0Q
+
+### ========================================
+### ENDPOINTS DE EVENTOS
+### ========================================
+
+### 1. Obtener todos los eventos
+GET {{baseUrl}}/eventos
+
+### 2. Obtener eventos con filtros
+GET {{baseUrl}}/eventos?&city=Madrid&countryCode=ES&page=0
+
+### 3. Obtener detalles de un evento específico
+GET {{baseUrl}}/eventos/{{eventoId}}
+
+### 4. Buscar eventos por artista
+GET {{baseUrl}}/eventos/artista?nombreArtista=Duki&city=Madrid
+
+### 5. Obtener eventos por tipo (Music, Sports, etc.)
+GET {{baseUrl}}/eventos/tipo/Music
+
+### 6. Obtener todos los géneros disponibles
+GET {{baseUrl}}/eventos/generos
+
+### 7. Buscar eventos por género (usando nombre del género)
+GET {{baseUrl}}/eventos/generos?genero=Rock&city=Madrid
+
+### 7b. Buscar eventos por otro género
+GET {{baseUrl}}/eventos/generos?genero=Pop
+
+### ========================================
+### ENDPOINTS DE RECINTOS (VENUES)
+### ========================================
+
+### 8. Obtener todos los recintos (usando city como keyword)
+GET {{baseUrl}}/eventos/recintos?city=Madrid
+
+### 8b. Obtener recintos por keyword
+GET {{baseUrl}}/eventos/recintos?keyword=Santiago Bernabeu
+
+### 8c. Obtener recintos por stateCode (código de estado/provincia)
+GET {{baseUrl}}/eventos/recintos?stateCode=MA&countryCode=ES
+
+### 9. Obtener detalles de un recinto específico
+GET {{baseUrl}}/eventos/recintos/KovZpZAEAakA
+
+### ========================================
+### ENDPOINTS DE USUARIOS
+### ========================================
+
+### 10. Registrar un nuevo usuario
+POST {{baseUrl}}/usuarios/registro
+Content-Type: application/json
+
+{
+  "nombre": "Juan Pérez",
+  "email": "juan@example.com",
+  "password": "mipassword123"
+}
+
+### 11. Iniciar sesión
+POST {{baseUrl}}/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "juan@example.com",
+  "password": "mipassword123"
+}
+
+### 12. Obtener perfil de usuario
+GET {{baseUrl}}/usuarios/perfil/{{userId}}
+
+### 13. Obtener eventos favoritos del usuario
+GET {{baseUrl}}/usuarios/{{userId}}/favoritos
+
+### 14. Agregar evento a favoritos
+POST {{baseUrl}}/usuarios/{{userId}}/favoritos
+Content-Type: application/json
+
+{
+  "evento_id": "vvG1ZZZZZZZZZZZZ",
+  "evento_nombre": "Concierto de Rock",
+  "evento_fecha": "2025-12-31T20:00:00Z",
+  "evento_imagen": "https://example.com/imagen.jpg"
+}
+
+### 15. Eliminar evento de favoritos
+DELETE {{baseUrl}}/usuarios/{{userId}}/favoritos/{{eventoId}}
+
+### ========================================
+### ENDPOINTS DE ENTRADAS (TICKETS)
+### ========================================
+
+### 16. Obtener todas las entradas del usuario
+GET {{baseUrl}}/usuarios/{{userId}}/entradas
+
+### 17. Obtener solo entradas compradas
+GET {{baseUrl}}/usuarios/{{userId}}/entradas/compradas
+
+### 18. Obtener carrito de compras
+GET {{baseUrl}}/usuarios/{{userId}}/carrito
+
+### 19. Agregar entrada al carrito (el precio se obtiene automáticamente desde Ticketmaster)
+POST {{baseUrl}}/usuarios/{{userId}}/carrito
+Content-Type: application/json
+
+{
+  "evento_id": "vvG1ZZZZZZZZZZZZ",
+  "evento_nombre": "Concierto de Rock",
+  "evento_fecha": "2025-12-31T20:00:00Z",
+  "evento_imagen": "https://example.com/imagen.jpg",
+  "cantidad": 2
+}
+
+### 20. Eliminar entrada del carrito (reemplazar itemId con UUID real)
+@itemId = 660e8400-e29b-41d4-a716-446655440001
+DELETE {{baseUrl}}/usuarios/{{userId}}/carrito/{{itemId}}
+
+### 21. Realizar compra de todas las entradas del carrito
+POST {{baseUrl}}/usuarios/{{userId}}/comprar

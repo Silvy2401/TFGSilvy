@@ -1,0 +1,699 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probar api</title>
+    <script type="module">
+        fetch('http://localhost:1234/maquillaje/productos')
+            .then(res => res.json())
+            .then(products => {
+                console.log(products)
+                const html = products.map(product => {
+                    return `
+                        <article data-id="${product.id}">
+                            <h2>${product.name}</h2>
+                            <h2>${product.id}</h2>
+                            <img src="${product.image_link}" alt="producto">
+                            <p>${product.description}</p>
+                            <h1>Colores: ${product.product_colors.forEach(color => {
+                                return color.colour_name})
+                            }</h1>
+                        </article>
+                    `
+                }).join('')
+
+
+                document.querySelector('main').innerHTML = html
+            })
+    </script>
+</head>
+<body>
+    <main></main>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API TFG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            margin: 0;
+            padding: 2rem; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        h1 { 
+            color: #fff; 
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        h2 { 
+            color: #fff; 
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+        
+        form { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 2rem; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input[type="text"] { 
+            width: 250px; 
+            padding: 12px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button { 
+            padding: 12px 24px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        #results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        
+        .event-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .event-content {
+            padding: 1.5rem;
+        }
+        
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .event-date {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .event-venue {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .event-location {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .event-genre {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .event-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+        
+        .event-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .event-link:hover {
+            transform: scale(1.05);
+        }
+        
+        .loading, .error, .no-results {
+            background: #fff;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .error {
+            color: #dc3545;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+        
+        /* Estilos para la paginación */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding: 2rem 0;
+        }
+        
+        .pagination-info {
+            background: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            color: #667eea;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .pagination-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .pagination-btn {
+            padding: 0.8rem 1.5rem;
+            background: #fff;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            min-width: 100px;
+        }
+        
+        .pagination-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #f0f0f0;
+            border-color: #ccc;
+            color: #999;
+        }
+        
+        .page-numbers {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .page-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .page-number:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .page-number.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Test de la API de Ticketmaster</h1>
+
+    <h2>Búsqueda Genérica</h2>
+    <form id="form-generico">
+        <label>Keyword: <input type="text" id="generic-keyword" placeholder="Ej: rock, teatro..."></label>
+        <label>Ciudad: <input type="text" id="generic-city" placeholder="Ej: Madrid"></label>
+        <label>Género: <input type="text" id="generic-classification" placeholder="Ej: Music, Sports..."></label>
+        <button type="submit">Buscar Eventos</button>
+    </form>
+
+    <h2>Búsqueda por Artista</h2>
+    <form id="form-artista">
+        <label>Nombre Artista: <input type="text" id="artist-name" placeholder="Ej: Estopa, Aitana..."></label>
+        <label>Ciudad: <input type="text" id="artist-city" placeholder="Ej: Madrid"></label>
+        <button type="submit">Buscar por Artista</button>
+    </form>
+
+    <h2>Resultados</h2>
+    <div id="results-container">
+        <div class="no-results">Aquí aparecerán los resultados...</div>
+    </div>
+    
+    <div id="pagination-container"></div>
+
+    <script>
+        // Espera a que el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Referencias a los elementos
+            const formGeneric = document.getElementById('form-generico');
+            const formArtist = document.getElementById('form-artista');
+            const resultsContainer = document.getElementById('results-container');
+            const paginationContainer = document.getElementById('pagination-container');
+            
+            // Variables para la paginación
+            let currentPage = 0;
+            let totalPages = 0;
+            let currentEndpoint = '';
+            let currentParams = new URLSearchParams();
+            let fullResponseData = null;
+
+            // 1. Event Listener para el formulario genérico
+            formGeneric.addEventListener('submit', async (e) => {
+                e.preventDefault(); // Evita que la página se recargue
+
+                // Obtener valores de los inputs
+                const keyword = document.getElementById('generic-keyword').value;
+                const city = document.getElementById('generic-city').value;
+                const classificationName = document.getElementById('generic-classification').value;
+
+                // Construir los parámetros de la URL
+                const params = new URLSearchParams();
+                if (keyword) params.append('keyword', keyword);
+                if (city) params.append('city', city);
+                if (classificationName) params.append('classificationName', classificationName);
+
+                // Resetear a la página 0 para nueva búsqueda
+                currentPage = 0;
+                
+                // Llamar a la función de fetch
+                fetchData('http://localhost:1234/api/buscar-eventos', params, 0);
+            });
+
+            // 2. Event Listener para el formulario de artista
+            formArtist.addEventListener('submit', async (e) => {
+                e.preventDefault(); // Evita que la página se recargue
+
+                // Obtener valores
+                const nombreArtista = document.getElementById('artist-name').value;
+                const city = document.getElementById('artist-city').value;
+
+                // Construir parámetros
+                const params = new URLSearchParams();
+                if (nombreArtista) params.append('nombreArtista', nombreArtista);
+                if (city) params.append('city', city);
+                
+                // Resetear a la página 0 para nueva búsqueda
+                currentPage = 0;
+                
+                // Llamar a la función de fetch
+                fetchData('http://localhost:1234/api/buscar-por-artista', params, 0);
+            });
+
+            // 3. Función de Fetch (reutilizable)
+            async function fetchData(endpoint, params, page = 0) {
+                // Guardar endpoint y params actuales para la paginación
+                currentEndpoint = endpoint;
+                currentParams = new URLSearchParams(params);
+                currentPage = page;
+                
+                // Añadir el número de página a los parámetros
+                const fetchParams = new URLSearchParams(params);
+                fetchParams.append('page', page);
+                
+                const url = `${endpoint}?${fetchParams.toString()}`;
+                
+                console.log('Fetching URL:', url);
+                
+                // Mostrar "Cargando..."
+                resultsContainer.innerHTML = '<div class="loading">Cargando eventos</div>';
+                paginationContainer.innerHTML = '';
+
+                try {
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    
+                    console.log('Response status:', response.status);
+                    console.log('Response data:', data);
+
+                    if (!response.ok) {
+                        // Si la API devuelve un error (ej. 400 o 500)
+                        throw new Error(data.error || 'Error desconocido del servidor');
+                    }
+
+                    // Guardar la respuesta completa
+                    fullResponseData = data;
+                    
+                    // Renderizar los eventos de forma visual
+                    renderEvents(data);
+                    
+                    // Renderizar la paginación
+                    renderPagination(data);
+                    
+                    // Scroll suave al inicio de los resultados
+                    const resultsTitle = document.querySelectorAll('h2')[2]; // El tercer h2 es "Resultados"
+                    if (resultsTitle) {
+                        resultsTitle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+
+                } catch (error) {
+                    // Mostrar errores de red o de la API
+                    console.error('Error en fetchData:', error);
+                    resultsContainer.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+                    paginationContainer.innerHTML = '';
+                }
+            }
+
+            // 4. Función para renderizar eventos visualmente
+            function renderEvents(data) {
+                console.log('Data recibida:', data);
+                
+                // Manejar diferentes estructuras de respuesta
+                let events = [];
+                
+                // Caso 1: La respuesta tiene _embedded.events (array de eventos)
+                if (data._embedded && data._embedded.events) {
+                    events = data._embedded.events;
+                }
+                // Caso 2: La respuesta es un array de eventos directamente
+                else if (Array.isArray(data)) {
+                    events = data;
+                }
+                // Caso 3: La respuesta es un solo evento (objeto con propiedades como name, type, id)
+                else if (data.name && data.type === 'event') {
+                    events = [data];
+                }
+                
+                console.log('Eventos procesados:', events);
+                
+                if (events.length === 0) {
+                    resultsContainer.innerHTML = '<div class="no-results">No se encontraron eventos 😔</div>';
+                    return;
+                }
+
+                // Crear las tarjetas de eventos
+                const eventsHTML = events.map(event => {
+                    // Extraer información del evento
+                    const name = event.name || 'Sin título';
+                    
+                    // Seleccionar la mejor imagen (preferir TABLET_LANDSCAPE_LARGE_16_9 o RETINA_LANDSCAPE_16_9)
+                    let image = 'https://via.placeholder.com/400x200?text=Sin+Imagen';
+                    if (event.images && event.images.length > 0) {
+                        const preferredImage = event.images.find(img => 
+                            img.ratio === '16_9' && (img.width >= 1024 || img.url.includes('RETINA_LANDSCAPE'))
+                        );
+                        image = preferredImage?.url || event.images[0]?.url || image;
+                    }
+                    
+                    // Formatear fecha y hora
+                    const rawDate = event.dates?.start?.localDate || '';
+                    const rawTime = event.dates?.start?.localTime || '';
+                    
+                    let formattedDate = 'Fecha no disponible';
+                    if (rawDate) {
+                        const dateObj = new Date(rawDate + 'T00:00:00');
+                        formattedDate = dateObj.toLocaleDateString('es-ES', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                        });
+                    }
+                    
+                    let formattedTime = '';
+                    if (rawTime) {
+                        const [hours, minutes] = rawTime.split(':');
+                        formattedTime = `${hours}:${minutes}`;
+                    }
+                    
+                    // Información del lugar
+                    const venue = event._embedded?.venues?.[0]?.name || 'Lugar no especificado';
+                    const city = event._embedded?.venues?.[0]?.city?.name || '';
+                    const state = event._embedded?.venues?.[0]?.state?.name || '';
+                    const country = event._embedded?.venues?.[0]?.country?.name || '';
+                    
+                    // Construir ubicación completa
+                    let location = '';
+                    if (city) location += city;
+                    if (state && city) location += ', ' + state;
+                    else if (state) location += state;
+                    if (country && location) location += ', ' + country;
+                    else if (country) location += country;
+                    if (!location) location = 'Ubicación no especificada';
+                    
+                    // Género/Clasificación
+                    const segment = event.classifications?.[0]?.segment?.name || '';
+                    const genre = event.classifications?.[0]?.genre?.name || '';
+                    const subGenre = event.classifications?.[0]?.subGenre?.name || '';
+                    
+                    let genreText = 'General';
+                    if (genre && genre !== 'Undefined' && genre !== 'Other') {
+                        genreText = genre;
+                    } else if (segment) {
+                        genreText = segment;
+                    }
+                    if (subGenre && subGenre !== 'Undefined' && subGenre !== 'Other' && subGenre !== genre) {
+                        genreText += ' - ' + subGenre;
+                    }
+                    
+                    // Precio (si está disponible)
+                    let priceText = '';
+                    if (event.priceRanges && event.priceRanges.length > 0) {
+                        const price = event.priceRanges[0];
+                        priceText = `<div class="event-price">💰 ${price.min} - ${price.max} ${price.currency}</div>`;
+                    }
+                    
+                    // URL del evento
+                    const url = event.url || '#';
+
+                    return `
+                        <div class="event-card" onclick="window.open('${url}', '_blank')">
+                            <img src="${image}" alt="${name}" class="event-image" onerror="this.src='https://via.placeholder.com/400x200?text=Sin+Imagen'">
+                            <div class="event-content">
+                                <h3 class="event-title">${name}</h3>
+                                <div class="event-date">📅 ${formattedDate}${formattedTime ? ' - ' + formattedTime : ''}</div>
+                                <div class="event-venue">📍 ${venue}</div>
+                                <div class="event-location">${location}</div>
+                                <span class="event-genre">🎭 ${genreText}</span>
+                                ${priceText}
+                                <a href="${url}" target="_blank" class="event-link" onclick="event.stopPropagation()">Ver Detalles</a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                resultsContainer.innerHTML = eventsHTML;
+            }
+            
+            // 5. Función para renderizar la paginación
+            function renderPagination(data) {
+                console.log('Renderizando paginación con data:', data);
+                
+                // Extraer información de paginación de la respuesta
+                const page = data.page;
+                
+                if (!page) {
+                    console.log('No hay información de paginación en la respuesta');
+                    paginationContainer.innerHTML = '';
+                    return;
+                }
+                
+                console.log('Info de página:', page);
+                
+                const currentPageNum = page.number || 0;
+                const totalPagesNum = page.totalPages || 1;
+                const totalElements = page.totalElements || 0;
+                const size = page.size || 20;
+                
+                // Guardar el total de páginas
+                totalPages = totalPagesNum;
+                
+                console.log(`Página actual: ${currentPageNum}, Total páginas: ${totalPagesNum}, Total elementos: ${totalElements}`);
+                
+                // Si solo hay una página, no mostrar paginación
+                if (totalPagesNum <= 1) {
+                    console.log('Solo hay una página, no se muestra paginación');
+                    paginationContainer.innerHTML = '';
+                    return;
+                }
+                
+                // Calcular el rango de elementos mostrados
+                const startElement = (currentPageNum * size) + 1;
+                const endElement = Math.min((currentPageNum + 1) * size, totalElements);
+                
+                // Crear botones de paginación
+                let paginationHTML = '<div class="pagination-container">';
+                
+                // Botón anterior
+                paginationHTML += `
+                    <button class="pagination-btn" ${currentPageNum === 0 ? 'disabled' : ''} onclick="goToPage(${currentPageNum - 1})">
+                        ← Anterior
+                    </button>
+                `;
+                
+                // Información de página
+                paginationHTML += `
+                    <div class="pagination-info">
+                        Mostrando ${startElement}-${endElement} de ${totalElements} eventos (Página ${currentPageNum + 1} de ${totalPagesNum})
+                    </div>
+                `;
+                
+                // Números de página (mostrar solo algunas páginas alrededor de la actual)
+                paginationHTML += '<div class="page-numbers">';
+                
+                const maxPagesToShow = 5;
+                let startPage = Math.max(0, currentPageNum - Math.floor(maxPagesToShow / 2));
+                let endPage = Math.min(totalPagesNum - 1, startPage + maxPagesToShow - 1);
+                
+                // Ajustar startPage si estamos cerca del final
+                if (endPage - startPage < maxPagesToShow - 1) {
+                    startPage = Math.max(0, endPage - maxPagesToShow + 1);
+                }
+                
+                // Primera página si no está visible
+                if (startPage > 0) {
+                    paginationHTML += `<div class="page-number" onclick="goToPage(0)">1</div>`;
+                    if (startPage > 1) {
+                        paginationHTML += `<div class="page-number" style="border: none; cursor: default;">...</div>`;
+                    }
+                }
+                
+                // Páginas intermedias
+                for (let i = startPage; i <= endPage; i++) {
+                    const activeClass = i === currentPageNum ? 'active' : '';
+                    paginationHTML += `<div class="page-number ${activeClass}" onclick="goToPage(${i})">${i + 1}</div>`;
+                }
+                
+                // Última página si no está visible
+                if (endPage < totalPagesNum - 1) {
+                    if (endPage < totalPagesNum - 2) {
+                        paginationHTML += `<div class="page-number" style="border: none; cursor: default;">...</div>`;
+                    }
+                    paginationHTML += `<div class="page-number" onclick="goToPage(${totalPagesNum - 1})">${totalPagesNum}</div>`;
+                }
+                
+                paginationHTML += '</div>';
+                
+                // Botón siguiente
+                paginationHTML += `
+                    <button class="pagination-btn" ${currentPageNum >= totalPagesNum - 1 ? 'disabled' : ''} onclick="goToPage(${currentPageNum + 1})">
+                        Siguiente →
+                    </button>
+                `;
+                
+                paginationHTML += '</div>';
+                
+                paginationContainer.innerHTML = paginationHTML;
+                console.log('Paginación renderizada exitosamente');
+            }
+            
+            // 6. Función global para cambiar de página (necesita ser global para onclick)
+            window.goToPage = function(page) {
+                console.log(`Intentando ir a la página ${page}, totalPages: ${totalPages}`);
+                if (page >= 0 && page < totalPages) {
+                    console.log(`Navegando a la página ${page}`);
+                    fetchData(currentEndpoint, currentParams, page);
+                } else {
+                    console.log(`Página ${page} fuera de rango (0-${totalPages - 1})`);
+                }
+            };
+        });
+    </script>
+</body>
+</html>
