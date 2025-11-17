@@ -1,0 +1,228 @@
+/* EventsList Styles - Sintaxis más humana */
+.seccion-de-eventos {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #0b0b3b 0%, #1a1a4a 100%);
+    padding: 2rem 1rem;
+}
+
+/* Eventos Destacados */
+.eventos-destacados {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem;
+    margin: 0 auto 2rem;
+    max-width: 1400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.titulo-destacados {
+    color: white;
+    text-align: center;
+    font-size: 2rem;
+    margin: 0 0 1.5rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.carrusel-destacados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 0.5rem;
+}
+
+.evento-destacado-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.evento-destacado-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(106, 196, 201, 0.4);
+}
+
+.evento-destacado-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.info-destacado {
+    padding: 1rem;
+    color: white;
+}
+
+.info-destacado h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.info-destacado p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6ac4c9;
+}
+
+/* Grid de eventos */
+.cuadricula-de-eventos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* Estados de carga */
+.contenedor-de-carga {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: white;
+}
+
+.spinner {
+    border: 4px solid rgba(106, 196, 201, 0.3);
+    border-top: 4px solid #6ac4c9;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.contenedor-de-carga p {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Mensajes de error */
+.contenedor-de-error {
+    background: rgba(244, 67, 54, 0.2);
+    border: 2px solid #f44336;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.contenedor-de-error p {
+    color: #ff6b6b;
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+    font-weight: 500;
+}
+
+/* Sin resultados */
+.sin-resultados {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: white;
+}
+
+.sin-resultados .emoji-grande {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.sin-resultados .mensaje-principal {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.sin-resultados .mensaje-secundario {
+    font-size: 1.2rem;
+    color: #96dbde;
+}
+
+/* Botón cargar más */
+.contenedor-boton-cargar-mas {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.boton-cargar-mas {
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: #6ac4c9;
+    color: #2a2b2a;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(106, 196, 201, 0.3);
+}
+
+.boton-cargar-mas:hover:not(:disabled) {
+    background: #96dbde;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(106, 196, 201, 0.5);
+}
+
+.boton-cargar-mas:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .seccion-de-eventos {
+        padding: 1rem 0.5rem;
+    }
+
+    .eventos-destacados {
+        padding: 1.5rem;
+    }
+
+    .titulo-destacados {
+        font-size: 1.5rem;
+    }
+
+    .carrusel-destacados {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .cuadricula-de-eventos {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        padding: 1rem 0;
+    }
+
+    .sin-resultados .emoji-grande {
+        font-size: 3rem;
+    }
+
+    .sin-resultados .mensaje-principal {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cuadricula-de-eventos {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .carrusel-destacados {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,15 +1,34 @@
+import { NavLink } from "react-router-dom";
 import "../css/Estilo_Index.css"
 
 function ListaCabecera(){
 
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     return(
         <div>
-            <ul class="lista__cabecera">
-                <li class="class1 item">Opcion 1</li>
-                <li class="class2 item">Opcion 2</li>
-                <li class="class3 item">Opcion 3</li>
-                <li class="class4 item">Opcion 4</li>
-                <li class="class5 item">Opcion 5</li>
+            <ul className="lista__cabecera">
+                <li className="item" onClick={scrollToTop}>🏠 Inicio</li>
+                <li className="item" >
+                    <NavLink to="/eventos">
+                        🎵 Eventos
+                    </NavLink>    
+                </li>
+                <li className="item" >
+                    <NavLink to="/prueba">
+                        Prueba
+                    </NavLink>    
+                </li>
+                <li className="item" >
+                    <NavLink to="/contenedor">
+                        Contenedor
+                    </NavLink>    
+                </li>
+                <li className="item">🎫 Mis Entradas</li>
+                <li className="item">👤 Mi Cuenta</li>
+                <li className="item">ℹ️ Ayuda</li>
             </ul>
         </div>
     )

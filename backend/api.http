@@ -17,7 +17,7 @@ GET {{baseUrl}}/eventos?&city=Madrid&countryCode=ES&page=0
 GET {{baseUrl}}/eventos/{{eventoId}}
 
 ### 4. Buscar eventos por artista
-GET {{baseUrl}}/eventos/artista?nombreArtista=Duki&city=Madrid
+GET {{baseUrl}}/eventos/artista?nombreArtista=IronMaiden
 
 ### 5. Obtener eventos por tipo (Music, Sports, etc.)
 GET {{baseUrl}}/eventos/tipo/Music

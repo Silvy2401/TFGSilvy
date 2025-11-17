@@ -1,13 +1,12 @@
+import Router  from "../Router";
 import Cabecera from "./Cabecera";
-import Seccion from "./Seccion";
 import PiePagina from "./PiePagina";
 
 function Pagina(){
 
     return(
         <>
-            <Cabecera />
-            <Seccion />
+            <Router />
             <PiePagina />
         </>
     )

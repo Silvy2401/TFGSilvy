@@ -1,6 +1,8 @@
 import ListaCabecera from "./ListaCabecera";
 import logocabecera from "../assets/Imagenes/logocabecera(1).jpg"
 import "../css/Estilo_Index.css"
+import "../css/Header.css"
+
 function Cabecera(){
 
     return(

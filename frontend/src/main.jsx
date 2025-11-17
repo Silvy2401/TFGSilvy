@@ -5,7 +5,5 @@ import Pagina from './components/Pagina.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Pagina />
-    {/* <App /> */}
-    {/* <Saludo /> */}
   </StrictMode>
 )

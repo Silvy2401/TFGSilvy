@@ -1,0 +1,60 @@
+/* Header Additional Responsive Styles */
+
+/* Mejoras para la cabecera en móviles */
+@media (max-width: 1024px) {
+    .bloque__cabecera {
+        padding: 1rem;
+    }
+
+    .item {
+        padding: 12px 18px;
+        font-size: 18px;
+        margin-right: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bloque__cabecera {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .logo {
+        max-width: 120px;
+    }
+
+    .lista__cabecera {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .item {
+        padding: 10px 15px;
+        font-size: 16px;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .bloque__cabecera {
+        padding: 0.75rem;
+    }
+
+    .logo {
+        max-width: 100px;
+    }
+
+    .lista__cabecera {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .item {
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        font-size: 16px;
+    }
+}

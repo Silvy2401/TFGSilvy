@@ -9,6 +9,20 @@ export const createApp = ({ EventModel, VenueModel, UserModel, TicketModel }) =>
 
     const app = express();
 
+    // Configuración de CORS para permitir peticiones del frontend
+    app.use((req, res, next) => {
+        res.header('Access-Control-Allow-Origin', '*');
+        res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+        res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+        
+        // Manejar preflight requests
+        if (req.method === 'OPTIONS') {
+            return res.sendStatus(200);
+        }
+        
+        next();
+    });
+
     app.use((req, res, next) => {
         console.log(`${req.method} - ${req.url}`);
         next();

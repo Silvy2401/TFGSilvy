@@ -12,13 +12,16 @@ export class EventController {
     getAll = async (req, res) => {
         res.header('Access-Control-Allow-Origin', '*');
 
-        const { keyword, city, classificationName, countryCode, startDateTime, page, size } = req.query;
+        const { keyword, city, classificationName, countryCode, page, size } = req.query;
 
         if (!TICKETMASTER_API_KEY) {
             return res.status(500).json({ error: 'Token de Ticketmaster no configurado' });
         }
 
         try {
+            // Obtener la fecha y hora actual en formato correcto para Ticketmaster (YYYY-MM-DDTHH:mm:ssZ)
+            const fechaActual = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+            
             const options = {
                 params: {
                     apikey: TICKETMASTER_API_KEY,
@@ -29,10 +32,11 @@ export class EventController {
                     city: city,
                     classificationName: classificationName,
                     countryCode: countryCode,
-                    startDateTime: startDateTime
+                    startDateTime: fechaActual // Filtrar solo eventos desde ahora en adelante
                 }
             };
 
+            console.log('Fecha actual para filtro:', fechaActual);
             const response = await axios.get(`${TICKETMASTER_API_URL}events.json`, options);
             res.status(200).json(response.data);
 
@@ -95,7 +99,7 @@ export class EventController {
                 params: {
                     apikey: TICKETMASTER_API_KEY,
                     keyword: nombreArtista,
-                    countryCode: countryCode || 'ES'
+                    countryCode: countryCode
                 }
             };
 
@@ -121,15 +125,19 @@ export class EventController {
 
         // Paso 2: Buscar eventos con el ID del artista
         try {
+            // Obtener la fecha y hora actual en formato correcto para Ticketmaster (YYYY-MM-DDTHH:mm:ssZ)
+            const fechaActual = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+            
             const eventOptions = {
                 params: {
                     apikey: TICKETMASTER_API_KEY,
                     attractionId: artistId,
                     city: city,
-                    countryCode: countryCode || 'ES',
+                    countryCode: countryCode,
                     sort: 'date,asc',
                     page: page || 0,
-                    size: size || 20
+                    size: size || 20,
+                    startDateTime: fechaActual // Filtrar solo eventos desde ahora en adelante
                 }
             };
 
@@ -157,15 +165,19 @@ export class EventController {
         }
 
         try {
+            // Obtener la fecha y hora actual en formato correcto para Ticketmaster (YYYY-MM-DDTHH:mm:ssZ)
+            const fechaActual = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+            
             const options = {
                 params: {
                     apikey: TICKETMASTER_API_KEY,
                     classificationName: tipo,
                     city: city,
-                    countryCode: countryCode || 'ES',
+                    countryCode: countryCode,
                     sort: 'date,asc',
                     page: page || 0,
-                    size: size || 20
+                    size: size || 20,
+                    startDateTime: fechaActual // Filtrar solo eventos desde ahora en adelante
                 }
             };
 
@@ -241,15 +253,19 @@ export class EventController {
             // Paso 2: Buscar eventos con el ID del género encontrado
             if (genreId) {
                 try {
+                    // Obtener la fecha y hora actual en formato correcto para Ticketmaster (YYYY-MM-DDTHH:mm:ssZ)
+                    const fechaActual = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+                    
                     const options = {
                         params: {
                             apikey: TICKETMASTER_API_KEY,
                             classificationId: genreId,
                             city: city,
-                            countryCode: countryCode || 'ES',
+                            countryCode: countryCode,
                             sort: 'date,asc',
                             page: page || 0,
-                            size: size || 20
+                            size: size || 20,
+                            startDateTime: fechaActual // Filtrar solo eventos desde ahora en adelante
                         }
                     };
 

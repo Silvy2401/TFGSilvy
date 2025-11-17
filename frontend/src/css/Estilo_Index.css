@@ -1,5 +1,8 @@
 body{
     overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 :root{
     /*?Colores*/
@@ -15,44 +18,48 @@ body{
 }
 .bloque__cabecera{
     display: flex;
-    background-color: var(--color3);
-    justify-content: space-evenly;
+    background: linear-gradient(135deg, #2a2b2a 0%, #1a1a1a 100%);
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 .lista__cabecera{
     display: flex;
     justify-content: space-evenly;
+    align-items: center;
+    margin: 0;
+    padding: 0;
 }
 .item{
     list-style: none;
-    /*border: 2px solid rgb(183, 57, 57);*/
-    margin-right: 25px;
-     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);    
+    margin-right: 15px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);    
     border-radius: 10px;
     background-color:#3a3a3a;
-    padding: 30px;
+    padding: 15px 25px;
     font-family: var(--fuente1);
     font-weight: 400;
     font-style: normal;
-    font-size: 30px;
+    font-size: 20px;
     color: var(--color1);
-    transition: all ease .5s;
-    -webkit-transition: all ease .5s;
-    -moz-transition: all ease .5s;
-    -ms-transition: all ease .5s;
-    -o-transition: all ease .5s;
+    transition: all ease .3s;
+    cursor: pointer;
 }
 .item:hover{
     color: var(--color2);
-    cursor: pointer;
-    background-color:#2a2b2a;
+    background-color:#6ac4c9;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(106, 196, 201, 0.4);
 }
 .logo{
     cursor: pointer;
     transition: transform .5s ease;
-    -webkit-transition: transform .5s ease;
-    -moz-transition: transform .5s ease;
-    -ms-transition: transform .5s ease;
-    -o-transition: transform .5s ease;
+    max-width: 150px;
+    height: auto;
 }
 .logo:hover{
     transform: scale(1.1);
